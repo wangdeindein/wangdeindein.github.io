@@ -55,9 +55,9 @@ const PROFILE = {
     { icon: "🏥", text: "Surgical Nurse Practitioner, NTU Cancer Center" },
     { icon: "💻", text: "Clinical Workflow Optimization & AI in Healthcare" },
   ],
-  // Digital name card (shown below the avatar)
+  // Digital business card (shown below the avatar)
   nameCard: [
-    { label: "Digital Name Card", href: "https://lynkyou.com/@lory-wang?lang=en" },
+    { label: "Digital Business Card", href: "https://lynkyou.com/@lory-wang?lang=en" },
   ],
 };
 
