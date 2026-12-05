@@ -1,4 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Noto+Serif+TC:wght@500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap");
+/* 字型規則：
+   - 襯線 Noto Serif TC 600：只用在大標題（首頁標語、姓名、各區標題、頁尾標語）
+   - 無襯線 Noto Sans TC 400/500/600：其他所有文字
+   - 字距：一般文字 normal；全大寫小標籤統一 0.12em */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Noto+Sans+TC:wght@400;500;600&display=swap");
 
 /* ============================================================
    DESIGN TOKENS
@@ -16,8 +20,8 @@
   --border: #e8e6df;
   --border2: #d3d1c7;
 
-  --font-display: "DM Serif Display", "Noto Serif TC", serif;
-  --font-body: "DM Sans", "Noto Sans TC", sans-serif;
+  --font-display: "Noto Serif TC", serif;
+  --font-body: "Noto Sans TC", sans-serif;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -68,11 +72,12 @@ nav {
 }
 
 .nav-brand {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
+  font-weight: 600;
   font-size: 1.2rem;
   color: var(--teal);
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  letter-spacing: normal;
 }
 
 .nav-links {
@@ -85,7 +90,7 @@ nav {
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: normal;
   color: var(--ink3);
   background: none;
   border: none;
@@ -141,11 +146,12 @@ nav {
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
   margin-bottom: 1.25rem;
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
 }
 
 .hero h1 {
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: 2.9rem;
   line-height: 1.12;
   color: var(--ink);
@@ -172,7 +178,8 @@ nav {
   flex-wrap: wrap;
 }
 .stat-item .num {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
+  font-weight: 600;
   font-size: 2rem;
   color: var(--teal);
   line-height: 1;
@@ -181,7 +188,7 @@ nav {
   font-size: 1rem;
   color: var(--ink3);
   margin-top: 0.2rem;
-  letter-spacing: 0.03em;
+  letter-spacing: normal;
 }
 
 /* Profile card */
@@ -229,7 +236,7 @@ nav {
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
@@ -247,14 +254,14 @@ nav {
 .hero-name {
   font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: normal;
   color: var(--ink);
   line-height: 1.2;
 }
 .hero-altname {
   font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink3);
   margin-top: 0.3rem;
@@ -308,7 +315,7 @@ nav {
 
 .section-label {
   font-size: 1rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--teal);
   font-weight: 500;
@@ -316,6 +323,7 @@ nav {
 }
 .section-title {
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1.9rem;
   color: var(--ink);
   margin-bottom: 2rem;
@@ -414,7 +422,7 @@ hr.divider {
 
 .tl-year {
   font-size: 1.1rem;
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
   color: var(--ink3);
   margin-bottom: 0.2rem;
 }
@@ -445,7 +453,7 @@ hr.divider {
   border: 1.5px solid var(--teal-mid);
   border-radius: var(--radius-pill);
   cursor: pointer;
-  letter-spacing: 0.03em;
+  letter-spacing: normal;
   transition:
     background var(--transition),
     color var(--transition),
@@ -567,7 +575,7 @@ hr.divider {
 .skill-group h4 {
   font-size: 1.2rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 0.9rem;
@@ -671,6 +679,7 @@ footer {
 }
 .footer-title {
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: 1.2rem;
   color: var(--ink2);
   margin-bottom: 0.35rem;
@@ -898,7 +907,7 @@ footer p {
 .modal-year {
   font-size: 0.8rem;
   color: var(--ink3);
-  letter-spacing: 0.05em;
+  letter-spacing: normal;
   margin-bottom: 0.3rem;
 }
 .modal-title {
@@ -925,7 +934,7 @@ footer p {
 .modal-section-label {
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 0.45rem;
@@ -1016,7 +1025,7 @@ footer p {
   font-weight: 600;
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-pill);
-  letter-spacing: 0.03em;
+  letter-spacing: normal;
 }
 .project-tag.green {
   background: var(--teal-light);
@@ -1252,7 +1261,7 @@ footer p {
 .modal-link-card-label {
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--teal);
   margin-bottom: 0.2rem;
@@ -1279,7 +1288,7 @@ footer p {
   transition:
     background var(--transition),
     transform 0.15s ease;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
 }
 .modal-link-card-btn:hover {
   background: var(--teal-dark);
@@ -1295,7 +1304,7 @@ footer p {
   color: #8a5700;
   border-radius: var(--radius-pill);
   border: 1px solid #f0c060;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
   margin-left: auto;
 }
 
@@ -1450,4 +1459,21 @@ footer p {
     align-items: center;
     gap: 0.75rem;
   }
+}
+
+/* 按鈕也沿用全站字型 */
+button {
+  font-family: inherit;
+}
+
+/* 中文不加字距（0.12em 只給全大寫英文小標籤） */
+html[lang="zh-TW"] .skill-group h4,
+html[lang="zh-TW"] .modal-section-label,
+html[lang="zh-TW"] .modal-link-card-label,
+html[lang="zh-TW"] .namecard-btn,
+html[lang="en"] .hero-altname {
+  letter-spacing: normal;
+}
+html[lang="zh-TW"] .namecard-btn {
+  padding-left: 1.4rem;
 }
