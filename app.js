@@ -44,11 +44,11 @@
    單一配置表驅動 nav 與 panel 建構；新增頁面只改這裡。
    ============================================================ */
 const ROUTES = [
-  { id: "home", label: "個人資訊", default: true },
-  { id: "experience", label: "學歷語言", default: false },
-  { id: "skills", label: "技術能力", default: false },
-  { id: "achievements", label: "成果獎項", default: false },
-  { id: "publications", label: "學術發表", default: false },
+  { id: "home", label: T.nav.home, default: true },
+  { id: "experience", label: T.nav.experience, default: false },
+  { id: "skills", label: T.nav.skills, default: false },
+  { id: "achievements", label: T.nav.achievements, default: false },
+  { id: "publications", label: T.nav.publications, default: false },
 ];
 
 /* ============================================================
@@ -57,9 +57,9 @@ const ROUTES = [
    新增 tab 只改這裡，不動 HTML、不動渲染邏輯。
    ============================================================ */
 const EXPERIENCE_TABS = [
-  { id: "edu", label: "學歷語言", data: () => EDU_DATA },
-  { id: "work", label: "臨床歷程", data: () => WORK_DATA },
-  { id: "teach", label: "教學貢獻", data: () => TEACH_DATA },
+  { id: "edu", label: T.tabs.edu, data: () => EDU_DATA },
+  { id: "work", label: T.tabs.work, data: () => WORK_DATA },
+  { id: "teach", label: T.tabs.teach, data: () => TEACH_DATA },
 ];
 
 /* ============================================================
@@ -94,8 +94,16 @@ function buildNav() {
     links.appendChild(btn);
   });
 
+  // 語言切換（中 ⇄ EN）
+  const langBtn = document.createElement("button");
+  langBtn.className = "nav-btn lang-btn";
+  langBtn.textContent = T.langSwitch.label;
+  langBtn.setAttribute("aria-label", T.langSwitch.aria);
+  langBtn.addEventListener("click", () => switchLang(T.langSwitch.target));
   nav.appendChild(brand);
   nav.appendChild(links);
+  // 放在 links 外面：手機版頁籤可滑動時，語言按鈕仍固定可見
+  nav.appendChild(langBtn);
 }
 
 /**
@@ -131,12 +139,12 @@ function buildOverlays() {
     </div>
 
     <!-- Lightbox -->
-    <div id="lightbox-overlay" aria-label="圖片放大檢視">
+    <div id="lightbox-overlay" aria-label="${T.a11y.lightbox}">
       <img id="lightbox-img" src="" alt="" />
     </div>
 
     <!-- Back to top -->
-    <button id="back-top" aria-label="回到頂端">↑</button>
+    <button id="back-top" aria-label="${T.a11y.backTop}">↑</button>
   `;
 }
 
@@ -152,13 +160,16 @@ const PANEL_TEMPLATES = {
     <section class="hero">
       <div class="hero-left">
         <span class="hero-tag"></span>
-        <h1><em>跨越</em><br />臨床與資訊的橋樑</h1>
+        <h1>${T.heroTitle}</h1>
         <p class="hero-sub"></p>
         <div class="hero-stats"></div>
       </div>
       <div class="hero-card">
-        <img src="./img/avatar.jpg" class="avatar" alt="個人頭像" />
+        <img src="./img/avatar.jpg" class="avatar" alt="${T.avatarAlt}" />
+        <h2 class="hero-name"></h2>
+        <p class="hero-altname"></p>
         <h3></h3>
+        <div class="namecard-links"></div>
         <p class="title-sub"></p>
         <div class="tag-list"></div>
       </div>
@@ -190,7 +201,7 @@ const PANEL_TEMPLATES = {
     return `
       <section class="section">
         <p class="section-label">Experience</p>
-        <h2 class="section-title">學習與工作歷程</h2>
+        <h2 class="section-title">${T.titles.experience}</h2>
         <div class="tab-bar" role="tablist">${tabBtns}</div>
         ${tabPanels}
       </section>
@@ -200,7 +211,7 @@ const PANEL_TEMPLATES = {
   achievements: () => `
     <section class="section">
       <p class="section-label">Achievements</p>
-      <h2 class="section-title">競賽成果與榮譽</h2>
+      <h2 class="section-title">${T.titles.achievements}</h2>
       <div class="ach-grid" id="ach-grid"></div>
     </section>
   `,
@@ -208,12 +219,12 @@ const PANEL_TEMPLATES = {
   skills: () => `
     <section class="section">
       <p class="section-label">Skills</p>
-      <h2 class="section-title">技術能力概覽</h2>
+      <h2 class="section-title">${T.titles.skills}</h2>
       <div class="skills-grid" id="skills-grid"></div>
       <div class="clinical-projects-header">
         <p class="section-label" style="margin-top:3rem">Clinical Projects</p>
-        <h2 class="section-title">臨床實作專案</h2>
-        <p class="section-desc">實際部署於臨床場域、改善工作流程的自建工具。</p>
+        <h2 class="section-title">${T.titles.projects}</h2>
+        <p class="section-desc">${T.titles.projectsDesc}</p>
       </div>
       <div class="project-grid" id="clinical-projects"></div>
     </section>
@@ -222,7 +233,7 @@ const PANEL_TEMPLATES = {
   publications: () => `
     <section class="section">
       <p class="section-label">Publications</p>
-      <h2 class="section-title">學術研究發表</h2>
+      <h2 class="section-title">${T.titles.publications}</h2>
       <div class="pub-list" id="pub-list"></div>
     </section>
   `,
@@ -313,15 +324,15 @@ function renderTimeline(containerId, data) {
 
     // 有佐證資料才顯示按鈕
     const evidenceBtn = item.evidence
-      ? `<button class="tl-evidence-btn" aria-label="查看「${item.title}」佐證資料">
-      查看佐證文件
+      ? `<button class="tl-evidence-btn" aria-label="${T.a11y.viewEvidence(item.title)}">
+      ${T.btn.evidence}
          </button>`
       : "";
 
     // 有外部連結（如論文 DOI）才顯示連結按鈕
     const linkBtn = item.externalUrl
       ? `<a class="tl-evidence-btn tl-link-btn" href="${item.externalUrl}"
-            target="_blank" rel="noopener">${item.linkLabel || "查看連結"} ↗</a>`
+            target="_blank" rel="noopener">${item.linkLabel || T.btn.link} ↗</a>`
       : "";
 
     el.innerHTML = `
@@ -358,14 +369,14 @@ function renderAchievements() {
     (item, index) => `
     <div class="ach-card" role="button" tabindex="0"
          data-ach-index="${index}"
-         aria-label="查看「${item.name}」詳細內容">
+         aria-label="${T.a11y.viewDetail(item.name)}">
       <span class="ach-icon">${item.icon}</span>
       <div class="ach-year">${item.year}</div>
       <div class="ach-name">${item.name}</div>
       <div class="ach-org">${item.org}</div>
       <div class="ach-card-footer">
         <span class="badge ${item.btype}">🏅 ${item.badge}</span>
-        <span class="card-more-hint">查看詳情 →</span>
+        <span class="card-more-hint">${T.btn.more}</span>
       </div>
     </div>
   `,
@@ -410,11 +421,11 @@ function openAchModal(index) {
         <div class="modal-link-card" style="margin: 0 2rem 1.25rem;">
           <div class="modal-link-card-inner">
             <div class="modal-link-card-text">
-              <div class="modal-link-card-label">更多資訊</div>
+              <div class="modal-link-card-label">${T.label.moreInfo}</div>
               <div class="modal-link-card-url">${name}</div>
             </div>
             <a href="${externalUrl}" target="_blank" rel="noopener"
-               class="modal-link-card-btn">前往 ↗</a>
+               class="modal-link-card-btn">${T.btn.go}</a>
           </div>
         </div>`;
     }
@@ -423,17 +434,17 @@ function openAchModal(index) {
       <div class="modal-link-card">
         <div class="modal-link-card-inner">
           <div class="modal-link-card-text">
-            <div class="modal-link-card-label">更多資訊</div>
+            <div class="modal-link-card-label">${T.label.moreInfo}</div>
             <div class="modal-link-card-url">${name}</div>
           </div>
           <a href="${externalUrl}" target="_blank" rel="noopener"
-             class="modal-link-card-btn">前往 ↗</a>
+             class="modal-link-card-btn">${T.btn.go}</a>
         </div>
       </div>`;
   }
 
   document.getElementById("modal-box").innerHTML = `
-    <button class="modal-close" aria-label="關閉">✕</button>
+    <button class="modal-close" aria-label="${T.a11y.close}">✕</button>
     <div class="modal-header">
       <span class="modal-icon">${item.icon}</span>
       <div>
@@ -446,15 +457,15 @@ function openAchModal(index) {
     ${mediaHTML}
     <div class="modal-body">
       <div class="modal-section">
-        <div class="modal-section-label">背景</div>
+        <div class="modal-section-label">${T.label.background}</div>
         <p>${d.background}</p>
       </div>
       <div class="modal-section">
-        <div class="modal-section-label">內容</div>
+        <div class="modal-section-label">${T.label.contribution}</div>
         <p>${d.contribution}</p>
       </div>
       <div class="modal-section">
-        <div class="modal-section-label">成果</div>
+        <div class="modal-section-label">${T.label.outcome}</div>
         <p>${d.outcome}</p>
       </div>
       ${techHTML}
@@ -480,7 +491,7 @@ function renderPublications() {
     (item, index) => `
     <div class="pub-item" role="button" tabindex="0"
          data-pub-index="${index}"
-         aria-label="查看「${item.title}」詳細內容">
+         aria-label="${T.a11y.viewDetail(item.title)}">
       <div class="pub-type ${item.type}">${item.typeLabel}</div>
       <div class="pub-content">
         <div class="pub-title">${item.title}</div>
@@ -490,10 +501,10 @@ function renderPublications() {
         ${
           item.externalUrl
             ? `<a href="${item.externalUrl}" target="_blank" rel="noopener"
-               class="pub-ext-btn" title="查看原文">查看原文 ↗</a>`
+               class="pub-ext-btn" title="${T.btn.viewOriginal}">${T.btn.viewOriginal} ↗</a>`
             : ""
         }
-        <span class="pub-more-hint">詳細內容 →</span>
+        <span class="pub-more-hint">${T.btn.pubMore}</span>
       </div>
     </div>
   `,
@@ -520,10 +531,10 @@ function openPubModal(index) {
   const d = item.detail;
 
   const SECTION_LABELS = {
-    background: "研究背景",
-    objective: "研究目的",
-    method: "研究方法",
-    finding: "主要發現",
+    background: T.label.pubBackground,
+    objective: T.label.pubObjective,
+    method: T.label.pubMethod,
+    finding: T.label.pubFinding,
   };
 
   const sectionsHTML = Object.entries(SECTION_LABELS)
@@ -545,13 +556,13 @@ function openPubModal(index) {
   const extBtnHTML = item.externalUrl
     ? `<div class="modal-ext-row">
         <a href="${item.externalUrl}" target="_blank" rel="noopener" class="modal-ext-btn">
-          查看完整論文 / 原文 ↗
+          ${T.btn.fullPaper}
         </a>
        </div>`
     : "";
 
   document.getElementById("modal-box").innerHTML = `
-    <button class="modal-close" aria-label="關閉">✕</button>
+    <button class="modal-close" aria-label="${T.a11y.close}">✕</button>
     <div class="modal-header pub-modal-header">
       <div class="pub-type ${item.type} modal-pub-badge">${item.typeLabel}</div>
       <div>
@@ -621,15 +632,15 @@ function renderSkills() {
       const hasExtUrl = p.externalUrl && p.externalUrl.trim() !== "";
       // 卡片提示文字
       const hintText = hasRealImages
-        ? "查看截圖 →"
+        ? T.btn.screenshot
         : hasExtUrl
-          ? "前往連結 ↗"
-          : "查看詳情 →";
+          ? T.btn.gotoLink
+          : T.btn.more;
       // 若只有外部連結（無圖），在卡片上直接顯示小連結徽章
       return `
         <div class="project-card" role="button" tabindex="0"
              data-project-index="${index}"
-             aria-label="查看「${p.title}」詳細內容">
+             aria-label="${T.a11y.viewDetail(p.title)}">
           <div class="project-card-top">
             <span class="project-icon">${p.icon}</span>
             <span class="project-tag ${p.tagColor}">${p.tag}</span>
@@ -667,7 +678,7 @@ function openWorkEvidenceModal(item) {
   const ev = item.evidence;
 
   document.getElementById("modal-box").innerHTML = `
-    <button class="modal-close" aria-label="關閉">✕</button>
+    <button class="modal-close" aria-label="${T.a11y.close}">✕</button>
     <div class="modal-header">
       <div>
         <div class="modal-year">${item.year}</div>
@@ -678,12 +689,12 @@ function openWorkEvidenceModal(item) {
     ${buildGallery(ev.images, item.title)}
     <div class="modal-body">
       <div class="modal-section">
-        <div class="modal-section-label">說明</div>
+        <div class="modal-section-label">${T.label.note}</div>
         <p>${item.desc}</p>
       </div>
       <div class="work-evidence-note">
         <span class="work-evidence-note-icon">ℹ️</span>
-        點擊圖片可放大檢視。
+        ${T.label.clickToZoom}
       </div>
     </div>
   `;
@@ -746,11 +757,11 @@ function openProjectModal(index) {
       <div class="modal-link-card">
         <div class="modal-link-card-inner">
           <div class="modal-link-card-text">
-            <div class="modal-link-card-label">專案內容</div>
+            <div class="modal-link-card-label">${T.label.projectLink}</div>
             <div class="modal-link-card-url">${name}</div>
           </div>
           <a href="${externalUrl}" target="_blank" rel="noopener"
-             class="modal-link-card-btn">前往 ↗</a>
+             class="modal-link-card-btn">${T.btn.go}</a>
         </div>
       </div>`;
     }
@@ -760,17 +771,17 @@ function openProjectModal(index) {
       <div class="modal-link-card">
         <div class="modal-link-card-inner">
           <div class="modal-link-card-text">
-            <div class="modal-link-card-label">專案內容</div>
+            <div class="modal-link-card-label">${T.label.projectLink}</div>
             <div class="modal-link-card-url">${name}</div>
           </div>
           <a href="${externalUrl}" target="_blank" rel="noopener"
-             class="modal-link-card-btn">前往 ↗</a>
+             class="modal-link-card-btn">${T.btn.go}</a>
         </div>
       </div>`;
   }
 
   document.getElementById("modal-box").innerHTML = `
-    <button class="modal-close" aria-label="關閉">✕</button>
+    <button class="modal-close" aria-label="${T.a11y.close}">✕</button>
     <div class="modal-header">
       <span class="modal-icon">${p.icon}</span>
       <div>
@@ -785,15 +796,15 @@ function openProjectModal(index) {
     ${mediaHTML}
     <div class="modal-body">
       <div class="modal-section">
-        <div class="modal-section-label">問題背景</div>
+        <div class="modal-section-label">${T.label.projProblem}</div>
         ${renderDetailText(d.problem)}
       </div>
       <div class="modal-section">
-        <div class="modal-section-label">解決方案</div>
+        <div class="modal-section-label">${T.label.projSolution}</div>
         ${renderDetailText(d.solution)}
       </div>
       <div class="modal-section">
-        <div class="modal-section-label">實際成效</div>
+        <div class="modal-section-label">${T.label.projImpact}</div>
         ${renderDetailText(d.impact)}
       </div>
     </div>
@@ -821,10 +832,10 @@ function buildGallery(images, altPrefix) {
         return `
         <div class="gallery-item">
           <img src="${img.src}"
-               alt="${altPrefix} — ${img.caption || "圖 " + (i + 1)}"
+               alt="${altPrefix} — ${img.caption || T.img.fig(i + 1)}"
                class="gallery-img lightbox-trigger"
                loading="lazy"
-               onerror="this.parentElement.innerHTML=_placeholderInner('${(img.caption || "圖片載入失敗").replace(/'/g, "\\'")}')">
+               onerror="this.parentElement.innerHTML=_placeholderInner('${(img.caption || T.img.loadFailed).replace(/'/g, "\\'")}')">
           ${img.caption ? `<div class="gallery-caption">${img.caption}</div>` : ""}
         </div>`;
       }
@@ -832,7 +843,7 @@ function buildGallery(images, altPrefix) {
       <div class="gallery-item gallery-placeholder">
         <div class="gallery-placeholder-inner">
           <span>📷</span>
-          <small>${img.caption || "截圖待上傳"}</small>
+          <small>${img.caption || T.img.pending}</small>
         </div>
         ${img.caption ? `<div class="gallery-caption">${img.caption}</div>` : ""}
       </div>`;
@@ -903,6 +914,8 @@ function initHero() {
 
   _setText(panel, ".hero-tag", PROFILE.heroTagline);
   _setText(panel, ".hero-sub", PROFILE.heroSub);
+  _setText(panel, ".hero-name", PROFILE.fullName);
+  _setText(panel, ".hero-altname", PROFILE.altName || "");
   _setText(panel, ".hero-card h3", PROFILE.role);
   _setText(panel, ".footer-title", PROFILE.footerQuote);
 
@@ -934,6 +947,17 @@ function initHero() {
   if (contactRow) {
     contactRow.innerHTML = PROFILE.contacts
       .map((c) => `<span class="contact-chip">${c.icon} ${c.text}</span>`)
+      .join("");
+  }
+
+  // 數位名片（中 / 英）
+  const cardLinks = panel.querySelector(".namecard-links");
+  if (cardLinks) {
+    cardLinks.innerHTML = (PROFILE.nameCard || [])
+      .map(
+        (n) =>
+          `<a class="namecard-btn" href="${n.href}" target="_blank" rel="noopener">${n.label}</a>`,
+      )
       .join("");
   }
 
@@ -995,11 +1019,19 @@ function bindGlobalEvents() {
      6. bindGlobalEvents()
    ============================================================ */
 
-document.addEventListener("DOMContentLoaded", () => {
+function bootstrap() {
   buildNav();
   buildPanels();
   buildOverlays();
   initHero();
   initBackTop();
   bindGlobalEvents();
-});
+}
+
+// app.js 由 index.html 動態載入（依語言選 data 檔），
+// 執行時 DOMContentLoaded 可能已觸發，因此兩種情況都要處理。
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrap);
+} else {
+  bootstrap();
+}

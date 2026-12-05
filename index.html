@@ -20,8 +20,22 @@
     <!-- ③ Overlays — app.js 建立後掛於 body 末端 -->
     <div id="app-overlays"></div>
 
-    <!-- data.js 必須先於 app.js 載入 -->
-    <script src="data.js"></script>
-    <script src="app.js"></script>
+    <!-- 載入順序：i18n.js（決定語言）→ data.js 或 data.en.js → app.js -->
+    <script src="i18n.js"></script>
+    <script>
+      document.documentElement.lang = T.htmlLang;
+      document.title = T.pageTitle;
+      document
+        .querySelector('meta[name="description"]')
+        .setAttribute("content", T.metaDesc);
+      document.getElementById("app-nav").setAttribute("aria-label", T.navAria);
+      // async=false：動態插入的 script 仍依插入順序執行
+      [LANG === "en" ? "data.en.js" : "data.js", "app.js"].forEach((src) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = false;
+        document.body.appendChild(s);
+      });
+    </script>
   </body>
 </html>

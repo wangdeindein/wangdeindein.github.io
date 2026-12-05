@@ -78,6 +78,7 @@ nav {
 .nav-links {
   display: flex;
   gap: 0.2rem;
+  margin-left: auto;
 }
 
 .nav-btn {
@@ -102,6 +103,18 @@ nav {
 .nav-btn.active {
   background: var(--teal-light);
   color: var(--teal);
+}
+/* 語言切換：外框膠囊，與一般頁籤區隔 */
+.nav-btn.lang-btn {
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+  color: var(--teal);
+  border: 1px solid var(--teal-mid);
+  border-radius: var(--radius-pill);
+}
+.nav-btn.lang-btn:hover {
+  background: var(--teal);
+  color: var(--white);
 }
 
 /* ============================================================
@@ -202,16 +215,67 @@ nav {
   border: 1px solid var(--border);
 }
 
-.hero-card h3 {
-  font-size: 1.2rem;
+.namecard-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+/* 黑白極簡：細框直角 + 大寫寬字距，hover 反白；
+   直角與下方圓角 tag 區隔，不會讓 tag 看起來也能點 */
+.namecard-btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
   font-weight: 500;
-  margin-bottom: 0.25rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.6rem 1.4rem 0.6rem calc(1.4rem + 0.22em); /* 補回最後一字的字距，視覺置中 */
+  transition: background var(--transition), color var(--transition);
+}
+.namecard-btn:hover,
+.namecard-btn:focus-visible {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.hero-altname {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-top: 0.3rem;
+}
+.hero-altname:empty {
+  display: none;
+}
+.hero-card h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink2);
+  margin: 0.6rem 0 1.1rem;
 }
 .hero-card .title-sub {
   font-size: 1rem;
   color: var(--ink3);
   margin-bottom: 1.25rem;
   line-height: 1.65;
+}
+.hero-card .title-sub:empty {
+  display: none;
 }
 
 .tag-list {
@@ -570,6 +634,10 @@ hr.divider {
   text-align: center;
   line-height: 1.35;
   white-space: pre-line;
+}
+/* 英文標籤較長，字級略縮以免超出底色 */
+html[lang="en"] .pub-type {
+  font-size: 0.78rem;
 }
 .pub-type.intl {
   background: #e6f1fb;
@@ -1263,12 +1331,31 @@ footer p {
   nav {
     padding: 0.85rem 1.25rem;
   }
+  /* 手機：品牌名獨立一行，頁籤列可左右滑動（英文標籤較長） */
+  nav {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+  .nav-btn.lang-btn {
+    order: 1;
+    margin-left: auto;
+  }
   .nav-links {
+    order: 2;
+    margin-left: 0;
     gap: 0;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
   }
   .nav-btn {
     padding: 0.4rem 0.6rem;
     font-size: 0.72rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .hero {
@@ -1282,8 +1369,20 @@ footer p {
   .hero-stats {
     gap: 1.25rem;
   }
+  /* 手機：名片卡移到最上方（頭像、姓名、職稱、名片按鈕），tags 隱藏以免過長 */
   .hero-card {
+    order: -1;
+    max-width: none;
+    padding: 1.5rem 1.25rem;
+  }
+  .hero-card .avatar {
+    width: 40%;
+  }
+  .hero-card .tag-list {
     display: none;
+  }
+  .hero-card .namecard-links {
+    margin-bottom: 0;
   }
 
   .section {
@@ -1315,5 +1414,40 @@ footer p {
   .pub-more-hint,
   .card-more-hint {
     display: none; /* 手機版直接全部可點，不顯示 hint */
+  }
+}
+
+/* ============================================================
+   MOBILE — 長標籤（英文版）不撐破版面
+   ============================================================ */
+@media (max-width: 768px) {
+  /* 技能：名稱獨立一行，進度條在下方 */
+  .skill-item {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+  .skill-name {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .skill-bar {
+    flex: 1 1 100%;
+  }
+
+  /* 發表：按鈕移到標題下方一整列 */
+  .pub-item {
+    flex-wrap: wrap;
+  }
+  .pub-content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .pub-actions {
+    flex: 1 1 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
   }
 }
