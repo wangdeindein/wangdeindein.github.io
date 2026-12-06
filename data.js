@@ -47,7 +47,7 @@ const PROFILE = {
     { label: "English: CEFR C1 | IELTS 7.0", green: false },
   ],
   contacts: [
-    { icon: "🎓", text: "臺大資訊網路與多媒體研究所 博士班" },
+    { icon: "🎓", text: "臺灣大學資訊網路與多媒體研究所 博士班" },
     { icon: "🎓", text: "臺灣大學護理系碩士專科護理師組" },
     { icon: "🏥", text: "台大癌醫中心醫院外科專科護理師" },
     { icon: "💻", text: "臨床流程優化與人工智慧醫療應用" },
