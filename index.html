@@ -8,7 +8,7 @@
       content="王 | 專科護理師 × 醫療 AI 研究者 portfolio"
     />
     <title>王毓鈴 | 醫療 × AI</title>
-    <link rel="stylesheet" href="style.css?v=20261205e" />
+    <link rel="stylesheet" href="style.css?v=20261206a" />
   </head>
   <body>
     <!-- ① Navigation — app.js 完整注入 -->
@@ -22,7 +22,7 @@
 
     <!-- 載入順序：i18n.js（決定語言）→ data.js 或 data.en.js → app.js -->
     <!-- 更新網站時，把所有 ?v= 版本號一起改掉，訪客才會拿到新檔案 -->
-    <script src="i18n.js?v=20261205e"></script>
+    <script src="i18n.js?v=20261206a"></script>
     <script>
       document.documentElement.lang = T.htmlLang;
       document.title = T.pageTitle;
@@ -31,7 +31,7 @@
         .setAttribute("content", T.metaDesc);
       document.getElementById("app-nav").setAttribute("aria-label", T.navAria);
       // async=false：動態插入的 script 仍依插入順序執行
-      const V = "20261205e";
+      const V = "20261206a";
       [LANG === "en" ? "data.en.js" : "data.js", "app.js"].forEach((src) => {
         const s = document.createElement("script");
         s.src = src + "?v=" + V;

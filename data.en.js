@@ -49,7 +49,7 @@ const PROFILE = {
   contacts: [
     {
       icon: "🎓",
-      text: "PhD Program, Graduate Institute of Networking and Multimedia, NTU (entering 2027)",
+      text: "PhD Program, Graduate Institute of Networking and Multimedia, NTU",
     },
     { icon: "🎓", text: "MSN, Nurse Practitioner Track, School of Nursing, NTU" },
     { icon: "🏥", text: "Surgical Nurse Practitioner, NTU Cancer Center" },
